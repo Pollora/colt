@@ -46,7 +46,7 @@ class Option extends Model
     ];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $appends = ['value'];
 
@@ -85,7 +85,7 @@ class Option extends Model
     }
 
     /**
-     * @return array
+     * @return array<mixed>
      *
      * @deprecated
      */
@@ -95,8 +95,8 @@ class Option extends Model
     }
 
     /**
-     * @param  array  $keys
-     * @return array
+     * @param  array<mixed>  $keys
+     * @return array<mixed>
      */
     public static function asArray($keys = [])
     {
@@ -112,7 +112,7 @@ class Option extends Model
     }
 
     /**
-     * @return array
+     * @return array<mixed>
      */
     public function toArray()
     {

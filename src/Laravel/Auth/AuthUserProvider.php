@@ -20,10 +20,13 @@ use Pollora\Colt\Services\PasswordService;
 class AuthUserProvider implements UserProvider
 {
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $config = [];
 
+    /**
+     * @param  array<mixed>  $config
+     */
     public function __construct(array $config = [])
     {
         $this->config = $config;
@@ -74,6 +77,7 @@ class AuthUserProvider implements UserProvider
     /**
      * Retrieve a user by the given credentials.
      *
+     * @param  array<mixed>  $credentials
      * @return Authenticatable|null
      */
     public function retrieveByCredentials(array $credentials)
@@ -95,6 +99,8 @@ class AuthUserProvider implements UserProvider
 
     /**
      * Validate a user against the given credentials.
+     *
+     * @param  array<mixed>  $credentials
      */
     public function validateCredentials(Authenticatable $user, array $credentials): bool
     {
@@ -106,6 +112,9 @@ class AuthUserProvider implements UserProvider
             ->check($credentials['password'], $user->user_pass);
     }
 
+    /**
+     * @param  array<mixed>  $credentials
+     */
     public function rehashPasswordIfRequired(Authenticatable $user, array $credentials, bool $force = false)
     {
         //

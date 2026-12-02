@@ -18,7 +18,7 @@ use Thunder\Shortcode\ShortcodeFacade;
 trait Shortcodes
 {
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected static $shortcodes = [];
 
@@ -28,6 +28,7 @@ trait Shortcodes
     /**
      * @param  string  $tag  the shortcode tag
      * @param  \Closure  $function  the shortcode handling function
+     * @return void
      */
     public static function addShortcode($tag, $function)
     {
@@ -38,6 +39,7 @@ trait Shortcodes
      * Removes a shortcode handler.
      *
      * @param  string  $tag  the shortcode tag
+     * @return void
      */
     public static function removeShortcode($tag)
     {
@@ -84,6 +86,9 @@ trait Shortcodes
         });
     }
 
+    /**
+     * @return void
+     */
     private function parseClassShortcodes(ShortcodeFacade $facade)
     {
         foreach (self::$shortcodes as $tag => $func) {
@@ -91,6 +96,9 @@ trait Shortcodes
         }
     }
 
+    /**
+     * @return void
+     */
     private function parseConfigShortcodes(ShortcodeFacade $facade)
     {
         if (Colt::isLaravel()) {

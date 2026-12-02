@@ -20,7 +20,7 @@ class Menu extends Taxonomy
     protected $taxonomy = 'nav_menu';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $with = ['term', 'items'];
 

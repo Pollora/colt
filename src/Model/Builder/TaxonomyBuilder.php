@@ -55,6 +55,7 @@ class TaxonomyBuilder extends Builder
     }
 
     /**
+     * @param  string|null  $slug
      * @return TaxonomyBuilder
      */
     public function term($slug = null)

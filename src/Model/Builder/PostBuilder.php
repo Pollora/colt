@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pollora\Colt\Model\Builder;
 
 use Carbon\Carbon;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -47,6 +48,7 @@ class PostBuilder extends Builder
     }
 
     /**
+     * @param  array<mixed>  $types
      * @return PostBuilder
      */
     public function typeIn(array $types)
@@ -88,7 +90,7 @@ class PostBuilder extends Builder
     }
 
     /**
-     * @param  mixed  $term
+     * @param  string|Arrayable<array-key, mixed>|iterable<mixed>|false|null  $term  words, or a list of them
      * @return PostBuilder
      */
     public function search($term = false)

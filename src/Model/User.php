@@ -50,17 +50,17 @@ class User extends Model implements Authenticatable, CanResetPassword
     protected $hidden = ['user_pass'];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $dates = ['user_registered'];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $with = ['meta'];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected static $aliases = [
         'login' => 'user_login',
@@ -77,7 +77,7 @@ class User extends Model implements Authenticatable, CanResetPassword
     /**
      * The accessors to append to the model's array form.
      *
-     * @var array
+     * @var array<mixed>
      */
     protected $appends = [
         'login',
@@ -93,6 +93,7 @@ class User extends Model implements Authenticatable, CanResetPassword
 
     /**
      * @param  mixed  $value
+     * @return void
      */
     public function setUpdatedAtAttribute($value) {}
 

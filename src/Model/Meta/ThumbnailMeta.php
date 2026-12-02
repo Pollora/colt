@@ -26,7 +26,7 @@ class ThumbnailMeta extends PostMeta
     const SIZE_FULL = 'full';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $with = ['attachment'];
 

@@ -38,7 +38,7 @@ class Taxonomy extends Model
     protected $primaryKey = 'term_taxonomy_id';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $with = ['term'];
 

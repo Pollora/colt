@@ -43,7 +43,7 @@ class Comment extends Model
     protected $primaryKey = 'comment_ID';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $dates = ['comment_date'];
 
