@@ -52,7 +52,7 @@ trait MetaFields
     }
 
     /**
-     * @param  string|array  $meta
+     * @param  string|array<mixed>  $meta
      * @param  mixed  $value
      */
     public function scopeHasMeta(Builder $query, $meta, $value = null, string $operator = '='): Builder
@@ -98,7 +98,7 @@ trait MetaFields
     }
 
     /**
-     * @param  string|array  $key
+     * @param  string|array<mixed>  $key
      * @param  mixed  $value
      * @return bool
      */
@@ -128,7 +128,7 @@ trait MetaFields
     }
 
     /**
-     * @param  string|array  $key
+     * @param  string|array<mixed>  $key
      * @param  mixed  $value
      * @return Model|Collection
      */

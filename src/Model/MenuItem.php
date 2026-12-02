@@ -20,7 +20,7 @@ class MenuItem extends Post
     protected $postType = 'nav_menu_item';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $instanceRelations = [
         'post' => Post::class,

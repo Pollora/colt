@@ -14,7 +14,7 @@ use Illuminate\Support\Arr;
 trait Aliases
 {
     /**
-     * @return array
+     * @return array<mixed>
      */
     public static function getAliases()
     {
@@ -28,6 +28,7 @@ trait Aliases
     /**
      * @param  string  $new
      * @param  string  $old
+     * @return void
      */
     public static function addAlias($new, $old)
     {

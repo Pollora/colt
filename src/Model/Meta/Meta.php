@@ -31,7 +31,7 @@ abstract class Meta extends Model
     protected $primaryKey = 'meta_id';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $appends = ['value'];
 

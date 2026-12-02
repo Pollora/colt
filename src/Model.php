@@ -222,6 +222,9 @@ class Model extends Eloquent
 
     /**
      * Set the connection name to model.
+     *
+     * @param  mixed  $model  anything; only Eloquent models are touched
+     * @return void
      */
     protected function setRelationConnection($model)
     {
@@ -230,6 +233,10 @@ class Model extends Eloquent
         }
     }
 
+    /**
+     * @param  mixed  $instance  the related model
+     * @return mixed
+     */
     protected function setInstanceConnection($instance)
     {
         return $instance->setConnection(

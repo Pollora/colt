@@ -25,7 +25,7 @@ class Attachment extends Post
     protected $postType = 'attachment';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $appends = [
         'title',
@@ -37,7 +37,7 @@ class Attachment extends Post
     ];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected static $aliases = [
         'title' => 'post_title',

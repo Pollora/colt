@@ -60,17 +60,17 @@ class Post extends Model
     protected $primaryKey = 'ID';
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $dates = ['post_date', 'post_date_gmt', 'post_modified', 'post_modified_gmt'];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $with = ['meta'];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected static $postTypes = [];
 
@@ -88,7 +88,7 @@ class Post extends Model
     ];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected $appends = [
         'title',
@@ -111,7 +111,7 @@ class Post extends Model
     ];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected static $aliases = [
         'title' => 'post_title',
@@ -136,7 +136,7 @@ class Post extends Model
     protected ?PostCollection $siblings = null;
 
     /**
-     * @param  array  $attributes
+     * @param  array<mixed>  $attributes
      * @return static
      */
     public function newFromBuilder($attributes = [], $connection = null)
@@ -324,7 +324,7 @@ class Post extends Model
     /**
      * Gets all the terms arranged taxonomy => terms[].
      *
-     * @return array
+     * @return array<mixed>
      */
     public function getTermsAttribute()
     {
@@ -358,7 +358,7 @@ class Post extends Model
     /**
      * Gets the keywords as array.
      *
-     * @return array
+     * @return array<mixed>
      */
     public function getKeywordsAttribute()
     {
@@ -376,6 +376,7 @@ class Post extends Model
     /**
      * @param  string  $name  The post type slug
      * @param  string  $class  The class to be instantiated
+     * @return void
      */
     public static function registerPostType($name, $class)
     {
@@ -384,6 +385,8 @@ class Post extends Model
 
     /**
      * Clears any registered post types.
+     *
+     * @return void
      */
     public static function clearRegisteredPostTypes()
     {
@@ -428,6 +431,7 @@ class Post extends Model
     }
 
     /**
+     * @param  array<mixed>  $attributes
      * @return static
      */
     protected function getPostInstance(array $attributes)

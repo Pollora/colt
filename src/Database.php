@@ -15,7 +15,7 @@ use Illuminate\Database\Capsule\Manager as Capsule;
 class Database
 {
     /**
-     * @var array
+     * @var array<mixed>
      */
     protected static $baseParams = [
         'driver' => 'mysql',
@@ -25,6 +25,9 @@ class Database
         'prefix' => 'wp_',
     ];
 
+    /**
+     * @param  array<mixed>  $params  connection settings, merged over the defaults
+     */
     public static function connect(array $params): Manager
     {
         $capsule = new Capsule;

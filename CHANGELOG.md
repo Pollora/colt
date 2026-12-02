@@ -6,6 +6,10 @@ Earlier releases are listed on the [releases page](https://github.com/Pollora/co
 
 ## [Unreleased]
 
+### Changed
+
+- PHPDoc only, no change of signature or behaviour: array value types and the missing `@return` / `@param` tags that PHPStan level 6 asks for. Array types are written `array<mixed>`, so a subclass that redeclares one of these properties or methods is not held to a narrower type. The analysed level stays at 5.
+
 ## [11.1.0] - 2026-11-19
 
 ### Changed
