@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 use Pollora\Colt\Model\Comment;
 use Pollora\Colt\Model\Meta\CommentMeta;
+use Pollora\Colt\Model\Meta\Meta;
 use Pollora\Colt\Model\Meta\PostMeta;
 use Pollora\Colt\Model\Meta\TermMeta;
 use Pollora\Colt\Model\Meta\UserMeta;
@@ -26,7 +27,7 @@ use UnexpectedValueException;
 trait MetaFields
 {
     /**
-     * @var array<class-string, class-string>
+     * @var array<class-string, class-string<Meta>>
      */
     protected $builtInClasses = [
         Comment::class => CommentMeta::class,
@@ -36,7 +37,7 @@ trait MetaFields
     ];
 
     /**
-     * @return HasMany
+     * @return HasMany<Meta, $this>
      */
     public function fields()
     {
@@ -44,7 +45,7 @@ trait MetaFields
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<Meta, $this>
      */
     public function meta()
     {
@@ -52,8 +53,10 @@ trait MetaFields
     }
 
     /**
+     * @param  Builder<static>  $query
      * @param  string|array<mixed>  $meta
      * @param  mixed  $value
+     * @return Builder<static>
      */
     public function scopeHasMeta(Builder $query, $meta, $value = null, string $operator = '='): Builder
     {
@@ -78,9 +81,10 @@ trait MetaFields
     }
 
     /**
+     * @param  Builder<static>  $query
      * @param  string  $meta
      * @param  mixed  $value
-     * @return Builder
+     * @return Builder<static>
      */
     public function scopeHasMetaLike(Builder $query, $meta, $value = null)
     {
@@ -130,7 +134,7 @@ trait MetaFields
     /**
      * @param  string|array<mixed>  $key
      * @param  mixed  $value
-     * @return Model|Collection
+     * @return Model|Collection<array-key, Model|null>
      */
     public function createMeta($key, $value = null)
     {
@@ -155,7 +159,7 @@ trait MetaFields
     }
 
     /**
-     * @return string
+     * @return class-string<Meta>
      *
      * @throws UnexpectedValueException
      */

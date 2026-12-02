@@ -25,7 +25,7 @@ class CommentMeta extends Meta
     protected $fillable = ['meta_key', 'meta_value', 'comment_id'];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Comment, $this>
      */
     public function comment()
     {

@@ -98,7 +98,7 @@ class User extends Model implements Authenticatable, CanResetPassword
     public function setUpdatedAtAttribute($value) {}
 
     /**
-     * @return HasMany
+     * @return HasMany<Post, $this>
      */
     public function posts()
     {
@@ -106,7 +106,7 @@ class User extends Model implements Authenticatable, CanResetPassword
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<Comment, $this>
      */
     public function comments()
     {

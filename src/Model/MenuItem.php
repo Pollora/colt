@@ -65,6 +65,7 @@ class MenuItem extends Post
      * Items come back in a collection that batches `instance()` and `parent()`.
      *
      * @param  array<int, static>  $models
+     * @return MenuItemCollection<int, static>
      */
     public function newCollection(array $models = []): MenuItemCollection
     {

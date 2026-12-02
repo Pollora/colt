@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\Builder;
  * Class CommentBuilder
  *
  * @author Junior Grossi <juniorgro@gmail.com>
+ *
+ * @template TModel of \Pollora\Colt\Model\Comment = \Pollora\Colt\Model\Comment
+ *
+ * @extends Builder<TModel>
  */
 class CommentBuilder extends Builder
 {
