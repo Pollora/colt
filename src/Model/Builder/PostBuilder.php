@@ -12,6 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
  * Class PostBuilder
  *
  * @author Junior Grossi <juniorgro@gmail.com>
+ *
+ * @template TModel of \Pollora\Colt\Model\Post = \Pollora\Colt\Model\Post
+ *
+ * @extends Builder<TModel>
  */
 class PostBuilder extends Builder
 {

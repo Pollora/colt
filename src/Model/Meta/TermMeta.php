@@ -23,6 +23,9 @@ class TermMeta extends Meta
     /** @var array */
     protected $fillable = ['meta_key', 'meta_value', 'term_id'];
 
+    /**
+     * @return BelongsTo<Term, $this>
+     */
     public function term(): BelongsTo
     {
         return $this->belongsTo(Term::class);

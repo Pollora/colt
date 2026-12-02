@@ -31,7 +31,7 @@ class UserMeta extends Meta
     protected $fillable = ['meta_key', 'meta_value', 'user_id'];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<User, $this>
      */
     public function user()
     {
