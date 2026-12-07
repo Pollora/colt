@@ -31,7 +31,7 @@ class ThumbnailMeta extends PostMeta
     protected $with = ['attachment'];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Attachment, $this>
      */
     public function attachment()
     {

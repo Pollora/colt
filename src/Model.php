@@ -32,13 +32,17 @@ class Model extends Eloquent
      * do not load it with their query (terms, comments): reading `meta` then
      * loads it for the whole collection at once. First collection wins, so a
      * filtered copy does not narrow the batch.
+     *
+     * @var MetaSiblingsCollection<array-key, covariant Model>|null
      */
     protected ?MetaSiblingsCollection $metaSiblings = null;
 
     /**
      * Replace the original hasMany function to forward the connection name.
      *
-     * @param  string  $related
+     * @template TRelatedModel of Eloquent
+     *
+     * @param  class-string<TRelatedModel>  $related
      * @param  string  $foreignKey
      * @param  string  $localKey
      * @return HasMany
@@ -59,7 +63,9 @@ class Model extends Eloquent
     /**
      * Replace the original hasOne function to forward the connection name.
      *
-     * @param  string  $related
+     * @template TRelatedModel of Eloquent
+     *
+     * @param  class-string<TRelatedModel>  $related
      * @param  string  $foreignKey
      * @param  string  $localKey
      * @return HasOne
@@ -80,11 +86,13 @@ class Model extends Eloquent
     /**
      * Replace the original belongsTo function to forward the connection name.
      *
-     * @param  string  $related
+     * @template TRelatedModel of Eloquent
+     *
+     * @param  class-string<TRelatedModel>  $related
      * @param  string  $foreignKey
      * @param  string  $otherKey
      * @param  string  $relation
-     * @return BelongsTo
+     * @return BelongsTo<TRelatedModel, $this>
      */
     public function belongsTo($related, $foreignKey = null, $otherKey = null, $relation = null)
     {
@@ -109,14 +117,16 @@ class Model extends Eloquent
     /**
      * Replace the original belongsToMany function to forward the connection name.
      *
-     * @param  string  $related
+     * @template TRelatedModel of Eloquent
+     *
+     * @param  class-string<TRelatedModel>  $related
      * @param  string  $table
      * @param  string  $foreignPivotKey
      * @param  string  $relatedPivotKey
      * @param  string  $parentKey
      * @param  string  $relatedKey
      * @param  string  $relation
-     * @return BelongsToMany
+     * @return BelongsToMany<TRelatedModel, $this>
      */
     public function belongsToMany(
         $related,
@@ -196,6 +206,8 @@ class Model extends Eloquent
     /**
      * Remembers the collection that holds this model.
      *
+     * @param  MetaSiblingsCollection<array-key, covariant Model>  $siblings
+     *
      * @internal called by MetaSiblingsCollection
      */
     public function joinMetaSiblings(MetaSiblingsCollection $siblings): void
@@ -234,8 +246,10 @@ class Model extends Eloquent
     }
 
     /**
-     * @param  mixed  $instance  the related model
-     * @return mixed
+     * @template TInstance of Eloquent
+     *
+     * @param  TInstance  $instance  the related model
+     * @return TInstance
      */
     protected function setInstanceConnection($instance)
     {

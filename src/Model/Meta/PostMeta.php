@@ -25,7 +25,7 @@ class PostMeta extends Meta
     protected $fillable = ['meta_key', 'meta_value', 'post_id'];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Post, $this>
      */
     public function post()
     {

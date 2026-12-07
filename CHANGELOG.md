@@ -9,6 +9,7 @@ Earlier releases are listed on the [releases page](https://github.com/Pollora/co
 ### Changed
 
 - PHPDoc only, no change of signature or behaviour: array value types and the missing `@return` / `@param` tags that PHPStan level 6 asks for. Array types are written `array<mixed>`, so a subclass that redeclares one of these properties or methods is not held to a narrower type. The analysed level stays at 5.
+- PHPDoc only: generic types on most relations, on the relation factories of `Model`, on query scope parameters, collections and builders (the three builders now declare a `TModel` template with a default). Static analysis of a project that overrides one of these relations with another related model class can now report the mismatch.
 
 ## [11.1.0] - 2026-11-19
 

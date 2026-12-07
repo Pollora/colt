@@ -132,6 +132,8 @@ class Post extends Model
      * The collection this post was loaded with (the first one only: a filtered
      * copy must not narrow the batch). Lets the computed attributes load their
      * relation for all the posts at once.
+     *
+     * @var PostCollection<array-key, covariant Post>|null
      */
     protected ?PostCollection $siblings = null;
 
@@ -158,6 +160,8 @@ class Post extends Model
 
     /**
      * Remembers the collection that holds this post.
+     *
+     * @param  PostCollection<array-key, covariant Post>  $siblings
      *
      * @internal called by PostCollection
      */
@@ -219,7 +223,7 @@ class Post extends Model
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<Comment, $this>
      */
     public function comments()
     {
@@ -227,7 +231,7 @@ class Post extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<User, $this>
      */
     public function author()
     {
@@ -243,7 +247,7 @@ class Post extends Model
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<Post, $this>
      */
     public function children()
     {

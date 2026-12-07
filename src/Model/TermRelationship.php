@@ -35,7 +35,7 @@ class TermRelationship extends Model
     protected $primaryKey = ['object_id', 'term_taxonomy_id'];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Post, $this>
      */
     public function post()
     {
@@ -43,7 +43,7 @@ class TermRelationship extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Taxonomy, $this>
      */
     public function taxonomy()
     {
