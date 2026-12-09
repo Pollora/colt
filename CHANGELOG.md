@@ -6,6 +6,12 @@ Earlier releases are listed on the [releases page](https://github.com/Pollora/co
 
 ## [Unreleased]
 
+## [11.1.1] - 2026-12-09
+
+### Fixed
+
+- Development only: the patch that renames `__()` in `php-stubs/wordpress-stubs` is now the one of Pollora/framework@df6dc22, which applies to the stubs 7.2.0 (released on 2026-12-08) as well as to 7.1.x. The previous one stopped `composer install` with "No available patcher was able to apply patch" wherever the newest stubs were resolved.
+
 ### Changed
 
 - PHPDoc only, no change of signature or behaviour: array value types and the missing `@return` / `@param` tags that PHPStan level 6 asks for. Array types are written `array<mixed>`, so a subclass that redeclares one of these properties or methods is not held to a narrower type. The analysed level stays at 5.
