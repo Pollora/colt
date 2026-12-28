@@ -239,7 +239,7 @@ class Post extends Model
      */
     public function parent()
     {
-        return $this->belongsTo(Post::class, 'post_parent');
+        return $this->belongsTo(self::class, 'post_parent');
     }
 
     /**
@@ -247,7 +247,7 @@ class Post extends Model
      */
     public function children()
     {
-        return $this->hasMany(Post::class, 'post_parent');
+        return $this->hasMany(self::class, 'post_parent');
     }
 
     /**
@@ -255,7 +255,7 @@ class Post extends Model
      */
     public function attachment()
     {
-        return $this->hasMany(Post::class, 'post_parent')
+        return $this->hasMany(self::class, 'post_parent')
             ->where('post_type', 'attachment');
     }
 
@@ -264,7 +264,7 @@ class Post extends Model
      */
     public function revision()
     {
-        return $this->hasMany(Post::class, 'post_parent')
+        return $this->hasMany(self::class, 'post_parent')
             ->where('post_type', 'revision');
     }
 
@@ -424,7 +424,7 @@ class Post extends Model
         $value = parent::__get($key);
 
         if ($value === null && ! property_exists($this, $key)) {
-            return $this->meta->$key;
+            return $this->meta->{$key};
         }
 
         return $value;

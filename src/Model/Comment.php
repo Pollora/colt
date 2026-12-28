@@ -81,7 +81,7 @@ class Comment extends Model
      */
     public function original()
     {
-        return $this->belongsTo(Comment::class, 'comment_parent');
+        return $this->belongsTo(self::class, 'comment_parent');
     }
 
     /**
@@ -89,7 +89,7 @@ class Comment extends Model
      */
     public function replies()
     {
-        return $this->hasMany(Comment::class, 'comment_parent');
+        return $this->hasMany(self::class, 'comment_parent');
     }
 
     public function isApproved(): bool
@@ -116,7 +116,7 @@ class Comment extends Model
             $this->metaSiblings->loadMissing('replies');
         }
 
-        return $this->replies->count() > 0;
+        return $this->replies->isNotEmpty();
     }
 
     /**

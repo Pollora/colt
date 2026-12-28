@@ -48,7 +48,7 @@ trait Aliases
                 if (is_array($value)) {
                     $meta = Arr::get($value, 'meta');
 
-                    return $meta ? $this->meta->$meta : null;
+                    return $meta ? $this->meta->{$meta} : null;
                 }
 
                 return parent::getAttribute($value);

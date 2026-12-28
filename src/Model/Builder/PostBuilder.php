@@ -29,9 +29,9 @@ class PostBuilder extends Builder
      */
     public function published()
     {
-        return $this->where(function ($query): void {
+        return $this->where(function (\Illuminate\Contracts\Database\Eloquent\Builder $query): void {
             $query->status('publish');
-            $query->orWhere(function ($query): void {
+            $query->orWhere(function (\Illuminate\Contracts\Database\Eloquent\Builder $query): void {
                 $query->status('future');
                 $query->where('post_date', '<=', Carbon::now()->format('Y-m-d H:i:s'));
             });
@@ -81,9 +81,9 @@ class PostBuilder extends Builder
      */
     public function taxonomy($taxonomy, $terms)
     {
-        return $this->whereHas('taxonomies', function ($query) use ($taxonomy, $terms): void {
+        return $this->whereHas('taxonomies', function (\Illuminate\Contracts\Database\Eloquent\Builder $query) use ($taxonomy, $terms): void {
             $query->where('taxonomy', $taxonomy)
-                ->whereHas('term', function ($query) use ($terms): void {
+                ->whereHas('term', function (\Illuminate\Contracts\Database\Eloquent\Builder $query) use ($terms): void {
                     $query->whereIn('slug', is_array($terms) ? $terms : [$terms]);
                 });
         });
@@ -107,7 +107,7 @@ class PostBuilder extends Builder
             return $this;
         }
 
-        return $this->where(function ($query) use ($terms): void {
+        return $this->where(function (\Illuminate\Contracts\Database\Eloquent\Builder $query) use ($terms): void {
             $terms->each(function ($term) use ($query): void {
                 $query->orWhere('post_title', 'like', $term)
                     ->orWhere('post_excerpt', 'like', $term)

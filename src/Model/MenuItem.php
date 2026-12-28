@@ -79,7 +79,7 @@ class MenuItem extends Post
     public function targetReference(string $metaKey): ?array
     {
         $className = $this->getClassName();
-        $id = $this->meta->$metaKey;
+        $id = $this->meta->{$metaKey};
 
         if (! $className || $id === null || $id === '') {
             return null;
@@ -138,7 +138,7 @@ class MenuItem extends Post
         }
 
         if ($className = $this->getClassName()) {
-            return (new $className)->newQuery()->find($this->meta->$metaKey);
+            return (new $className)->newQuery()->find($this->meta->{$metaKey});
         }
 
         return null;
