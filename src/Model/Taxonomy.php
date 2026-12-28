@@ -63,7 +63,7 @@ class Taxonomy extends Model
      */
     public function parent()
     {
-        return $this->belongsTo(Taxonomy::class, 'parent');
+        return $this->belongsTo(self::class, 'parent');
     }
 
     /**
@@ -106,9 +106,9 @@ class Taxonomy extends Model
      */
     public function __get($key)
     {
-        if (! isset($this->$key)) {
-            if (isset($this->term->$key)) {
-                return $this->term->$key;
+        if (! isset($this->{$key})) {
+            if (isset($this->term->{$key})) {
+                return $this->term->{$key};
             }
         }
 

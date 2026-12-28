@@ -19,6 +19,7 @@ class Page extends Post
     protected $postType = 'page';
 
     /**
+     * @param  Builder<static>  $query
      * @return mixed
      */
     public function scopeHome(Builder $query)
