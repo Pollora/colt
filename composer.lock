@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f46627ac1904714225069def6dee6201",
+    "content-hash": "a673d67b6388f74459b5de38ada6b695",
     "packages": [
         {
             "name": "bordoni/phpass",
@@ -9140,16 +9140,16 @@
         },
         {
             "name": "pollora/harness",
-            "version": "v0.1.59",
+            "version": "v0.1.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Pollora/harness.git",
-                "reference": "883c9950944f7e87a6abe3cf97bd2da2479b92db"
+                "reference": "39c77b4b1e1455db63f38b8c598fa3ccc84f55ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Pollora/harness/zipball/883c9950944f7e87a6abe3cf97bd2da2479b92db",
-                "reference": "883c9950944f7e87a6abe3cf97bd2da2479b92db",
+                "url": "https://api.github.com/repos/Pollora/harness/zipball/39c77b4b1e1455db63f38b8c598fa3ccc84f55ad",
+                "reference": "39c77b4b1e1455db63f38b8c598fa3ccc84f55ad",
                 "shasum": ""
             },
             "require": {
@@ -9207,10 +9207,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Pollora/harness/issues",
-                "source": "https://github.com/Pollora/harness/tree/v0.1.59"
+                "source": "https://github.com/Pollora/harness/tree/v0.1.60"
             },
-            "time": "2026-12-28T13:59:13+00:00",
-            "published-time": "2026-12-28T13:59:32+00:00"
+            "time": "2026-12-28T14:54:23+00:00",
+            "published-time": "2026-12-28T14:58:05+00:00"
         },
         {
             "name": "psy/psysh",
@@ -9293,21 +9293,21 @@
         },
         {
             "name": "rector/rector",
-            "version": "2.9.7",
+            "version": "2.9.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "f6376070f17ac83465b97651d9645b9860dbac0c"
+                "reference": "b91fcfdf0819f67745cba0f46b90e5f88ea0f438"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/f6376070f17ac83465b97651d9645b9860dbac0c",
-                "reference": "f6376070f17ac83465b97651d9645b9860dbac0c",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/b91fcfdf0819f67745cba0f46b90e5f88ea0f438",
+                "reference": "b91fcfdf0819f67745cba0f46b90e5f88ea0f438",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.4|^8.0",
-                "phpstan/phpstan": "^2.4"
+                "phpstan/phpstan": "^2.4.1"
             },
             "conflict": {
                 "driftingly/rector-laravel": "*",
@@ -9340,7 +9340,7 @@
             ],
             "support": {
                 "issues": "https://github.com/rectorphp/rector/issues",
-                "source": "https://github.com/rectorphp/rector/tree/2.9.7"
+                "source": "https://github.com/rectorphp/rector/tree/2.9.8"
             },
             "funding": [
                 {
@@ -9348,8 +9348,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T15:21:15+00:00",
-            "published-time": "2026-12-18T15:21:22+00:00"
+            "time": "2026-12-28T14:02:24+00:00",
+            "published-time": "2026-12-28T14:02:31+00:00"
         },
         {
             "name": "sebastian/cli-parser",
