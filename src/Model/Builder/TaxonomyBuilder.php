@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Builder;
  *
  * @author Junior Grossi <juniorgro@gmail.com>
  * @author Yoram de Langen <yoramdelangen@gmail.com>
+ *
+ * @template TModel of \Pollora\Colt\Model\Taxonomy = \Pollora\Colt\Model\Taxonomy
+ *
+ * @extends Builder<TModel>
  */
 class TaxonomyBuilder extends Builder
 {

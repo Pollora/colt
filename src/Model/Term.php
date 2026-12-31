@@ -36,7 +36,7 @@ class Term extends Model
     protected $primaryKey = 'term_id';
 
     /**
-     * @return HasOne
+     * @return HasOne<Taxonomy, $this>
      */
     public function taxonomy()
     {

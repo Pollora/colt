@@ -43,7 +43,7 @@ class Taxonomy extends Model
     protected $with = ['term'];
 
     /**
-     * @return HasMany
+     * @return HasMany<TermMeta, $this>
      */
     public function meta()
     {
@@ -51,7 +51,7 @@ class Taxonomy extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Term, $this>
      */
     public function term()
     {
@@ -59,7 +59,7 @@ class Taxonomy extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Taxonomy, $this>
      */
     public function parent()
     {
@@ -67,7 +67,7 @@ class Taxonomy extends Model
     }
 
     /**
-     * @return BelongsToMany
+     * @return BelongsToMany<Post, $this>
      */
     public function posts()
     {

@@ -61,7 +61,7 @@ class Comment extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Post, $this>
      */
     public function post()
     {
@@ -69,7 +69,7 @@ class Comment extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Comment, $this>
      */
     public function parent()
     {
@@ -77,7 +77,7 @@ class Comment extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Comment, $this>
      */
     public function original()
     {
@@ -85,7 +85,7 @@ class Comment extends Model
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<Comment, $this>
      */
     public function replies()
     {
